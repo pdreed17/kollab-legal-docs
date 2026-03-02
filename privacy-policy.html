@@ -144,7 +144,7 @@
         <header>
             <div class="logo">Music Kollab</div>
             <h1>Privacy Policy</h1>
-            <p class="update-date">Last updated: February 17, 2026</p>
+            <p class="update-date">Last updated: March 2, 2026</p>
         </header>
 
         <div class="content">
@@ -175,8 +175,24 @@
                 <li>Audio files you upload (stems, tracks, Sound Vibes)</li>
                 <li>Audio metadata (duration, format, BPM, key, sample rate)</li>
                 <li>Audio analysis data (waveforms, spectral features for similarity search)</li>
+                <li>Cryptographic fingerprints (SHA-256 hashes) of uploaded files for integrity verification</li>
                 <li>Mixer settings (volume, pan, mute/solo states)</li>
             </ul>
+
+            <h3>Download Activity</h3>
+            <p>When audio files are downloaded from a project, we log the following:</p>
+            <ul>
+                <li>The identity of the user who downloaded the file</li>
+                <li>Which files were downloaded and from which project</li>
+                <li>The timestamp of the download</li>
+                <li>The download method (mobile app or web uploader)</li>
+            </ul>
+            <p>
+                This information is used to notify file creators when their stems are downloaded and to
+                provide creators with a private download history on their profile. Download logs are only
+                visible to the file creator and the downloader — they are not shared publicly or with
+                other collaborators. Downloads of your own files are not logged or notified.
+            </p>
 
             <h3>Project and Collaboration Data</h3>
             <ul>
@@ -224,7 +240,9 @@
                 <li>Provide and maintain the Music Kollab service</li>
                 <li>Enable collaboration features between users</li>
                 <li>Process audio files and generate waveforms</li>
-                <li>Send notifications about project activity</li>
+                <li>Send notifications about project activity and download events</li>
+                <li>Generate cryptographic fingerprints of uploaded files to support content integrity</li>
+                <li>Provide file creators with a private history of who has downloaded their stems</li>
                 <li>Track weekly interaction limits (new DM conversations and collaboration requests) for free tier users</li>
                 <li>Improve our platform and fix bugs</li>
                 <li>Prevent abuse and enforce our terms</li>
@@ -238,6 +256,7 @@
                 <li>Account and project data stored in Supabase (PostgreSQL)</li>
                 <li>Audio files stored in Cloudflare R2 object storage</li>
                 <li>Row-level security ensures you only access your own data</li>
+                <li>Cryptographic hashing (SHA-256) verifies file integrity without exposing file contents</li>
                 <li>Authentication tokens stored securely on device</li>
             </ul>
 
@@ -261,6 +280,7 @@
                 <li>Show/hide projects, collaborations, activity</li>
                 <li>Block users from contacting you</li>
                 <li>Notification preferences</li>
+                <li>Private download history (only you can see who downloaded your stems)</li>
             </ul>
 
             <h2>Your Rights</h2>
